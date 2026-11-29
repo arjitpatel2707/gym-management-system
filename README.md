@@ -1,50 +1,84 @@
 # IronPulse — Gym Management System
 
-BCA minor project built with HTML5, CSS3, JavaScript, PHP and MySQL.
+A BCA minor project built with HTML5, CSS3, JavaScript, PHP (PDO) and MySQL/MariaDB. The application is intended to run locally with XAMPP.
 
 ## Features
-- Admin and member sign-in with role-based sessions
-- Admin dashboard with member, active membership, trainer and revenue summaries
-- Member create, edit, search and delete
-- Membership plan and trainer management
-- Payment recording and transaction history
+
+- Role-based administrator and member sign-in
+- Admin dashboard with member, active-membership, trainer and monthly-revenue summaries
+- Member create, view, update, delete and search
+- Membership plan management
+- Trainer directory and member-to-trainer assignment
+- Payment entry and transaction history
 - Daily attendance check-in
-- Membership expiry and monthly collection reports
-- Member portal showing their plan, payments and attendance
+- Membership expiry alerts and summary reports
+- Member portal for plan, payment and attendance information
 
-## Technology
-HTML5 · CSS3 · JavaScript · PHP (PDO) · MySQL/MariaDB · XAMPP
+## Files in this repository
 
-## Get the source files
-The application archive is stored as five ordered Base64 transport parts in this repository. Reconstruct and extract it by running:
+- `gym-management-system-app.tar.xz` — directly downloadable application source, assets and SQL database script
+- `docs/PROJECT_REPORT.md` — project report
+- `docs/VIVA_QUESTIONS.md` — viva questions and answers
 
-```bash
-bash build-source.sh
-```
+The formatted DOCX/PDF report and PPTX presentation were supplied as separate submission deliverables; the Markdown report and viva guide are versioned here.
 
-The script creates `gym-management-system-app.tar.xz` and extracts the PHP application, assets and SQL database folder into the repository root.
+## Requirements
 
-## Local setup (XAMPP)
-1. Install XAMPP and start Apache and MySQL.
-2. Copy the extracted project into `htdocs/gym-management-system` (or rename the extracted folder accordingly).
-3. Open phpMyAdmin at `http://localhost/phpmyadmin`.
-4. Import `database/gym_management.sql`.
-5. Review `config/database.php` and set your local MySQL host, database, username and password.
-6. Visit `http://localhost/gym-management-system/`.
+- XAMPP with Apache and MySQL/MariaDB
+- PHP 8.0+ with PDO MySQL enabled
+- MySQL 5.7+ or MariaDB 10.4+
+- A modern browser
+
+## Setup on macOS (XAMPP)
+
+1. Install XAMPP and start **Apache Web Server** and **MySQL Database**.
+2. Create the application directory:
+
+   ```bash
+   mkdir -p /Applications/XAMPP/xamppfiles/htdocs/gym-management-system
+   ```
+
+3. Extract the downloaded archive into that directory:
+
+   ```bash
+   tar -xJf gym-management-system-app.tar.xz -C /Applications/XAMPP/xamppfiles/htdocs/gym-management-system
+   ```
+
+4. Import `database/gym_management.sql` using phpMyAdmin. If phpMyAdmin is unavailable, the XAMPP MySQL client can import it:
+
+   ```bash
+   /Applications/XAMPP/xamppfiles/bin/mysql -h 127.0.0.1 -u root < /Applications/XAMPP/xamppfiles/htdocs/gym-management-system/database/gym_management.sql
+   ```
+
+5. Check `config/database.php`. The default XAMPP settings are host `127.0.0.1`, database `gym_management`, user `root` and an empty password. Change them if your local MySQL credentials differ.
+6. Open `http://localhost/gym-management-system/` in your browser.
+
+## Setup on Windows (XAMPP)
+
+1. Start Apache and MySQL from the XAMPP Control Panel.
+2. Extract the archive into `C:/xampp/htdocs/gym-management-system` (7-Zip can extract `.tar.xz` files).
+3. Import `database/gym_management.sql` using phpMyAdmin.
+4. Check `config/database.php`, then open `http://localhost/gym-management-system/`.
 
 ## Demo accounts
-- Admin: `admin` / `admin123`
+
+- Administrator: `admin` / `admin123`
 - Member: `aarav` / `member123`
 
-Change demo credentials before deploying anywhere public. The sample data is for demonstration only.
+These are demonstration credentials. Change them before any non-demo use and never deploy this sample database publicly with default credentials.
 
-## College submission material
-- `docs/PROJECT_REPORT.md` — project report text
-- `docs/VIVA_QUESTIONS.md` — viva questions and answers
-- Formatted report (DOCX/PDF) and presentation (PPTX) are provided as separate downloadable deliverables alongside this repository.
+## Database tables
 
-## Important
-This is an academic local prototype, not a production-ready commercial service. It does not yet implement CSRF protection, login throttling, password reset, online payment processing, email/SMS notifications or an audit log. Do not expose a live public instance with demo credentials. For production use add security hardening, HTTPS, backups, monitoring and proper account provisioning.
+`users`, `members`, `membership_plans`, `trainers`, `payments` and `attendance`.
+
+## Testing notes
+
+The project has been launched locally with XAMPP. Admin sign-in, dashboard metrics, member listing, member creation and member editing were verified. PHP syntax checks passed for the application files. Payment-entry submission, attendance-entry submission and delete actions should still be exercised during a complete test run.
+
+## Scope and security
+
+This is an academic local prototype, not a production-ready commercial service. It does not yet include CSRF protection, login throttling, password reset, online payment processing, email/SMS notifications or an audit log. Before production use, add security hardening, HTTPS, backups, monitoring and proper account provisioning.
 
 ## Author
+
 BCA Minor Project — Gym Management System

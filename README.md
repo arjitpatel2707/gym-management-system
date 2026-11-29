@@ -16,7 +16,7 @@ BCA minor project built with HTML5, CSS3, JavaScript, PHP and MySQL.
 HTML5 · CSS3 · JavaScript · PHP (PDO) · MySQL/MariaDB · XAMPP
 
 ## Get the source files
-The application archive is stored as four ordered Base64 transport parts in the repository. Reconstruct and extract it by running:
+The application archive is stored as five ordered Base64 transport parts in this repository. Reconstruct and extract it by running:
 
 ```bash
 bash build-source.sh
